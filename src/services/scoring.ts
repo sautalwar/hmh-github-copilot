@@ -81,3 +81,27 @@ export function generateScoreBreakdown(results: AssessmentResult[]): Record<stri
   }
   return breakdown;
 }
+
+export function calculateCurvedScore(
+  rawScore: number,
+  maxScore: number,
+  curvePoints: number
+): number {
+  const basePercentage = (rawScore / maxScore) * 100;
+  const curved = Math.min(basePercentage + curvePoints, 100);
+  return Math.round(curved * 100) / 100;
+}
+
+export function calculateGPA(grades: string[]): number {
+  const gradePoints: Record<string, number> = {
+    'A': 4.0, 'B': 3.0, 'C': 2.0, 'D': 1.0, 'F': 0.0
+  };
+
+  if (grades.length === 0) return 0;
+
+  const totalPoints = grades.reduce((sum, grade) => {
+    return sum + (gradePoints[grade] || 0);
+  }, 0);
+
+  return Math.round((totalPoints / grades.length) * 100) / 100;
+}
